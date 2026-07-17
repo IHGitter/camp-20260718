@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>油山BBQ しおり - 7/18(土)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5EFDF;
+    --paper-2:#EEE6D0;
+    --ink:#2B3327;
+    --ink-soft:#5B6355;
+    --forest:#3E6350;
+    --forest-deep:#2A4438;
+    --ember:#D97A2B;
+    --ember-deep:#B85F1A;
+    --sky:#7C9C9A;
+    --line:#C7B98F;
+    --white:#FFFCF3;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 15% 8%, rgba(126,155,138,0.18), transparent 40%),
+      radial-gradient(circle at 90% 92%, rgba(217,122,43,0.10), transparent 45%),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.7;
+  }
+  .sheet{
+    max-width:720px;
+    margin:0 auto;
+    padding:0 0 60px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:56px 28px 46px;
+    text-align:center;
+    overflow:hidden;
+    background:var(--forest-deep);
+    color:var(--paper);
+    border-bottom:6px solid var(--ember);
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1.2px);
+    background-size:14px 14px;
+    opacity:0.5;
+  }
+  .hero-eyebrow{
+    position:relative;
+    font-family:'DotGothic16', monospace;
+    letter-spacing:0.3em;
+    font-size:12px;
+    color:var(--ember);
+    text-transform:uppercase;
+  }
+  .hero h1{
+    position:relative;
+    font-family:'Shippori Mincho', serif;
+    font-weight:800;
+    font-size:clamp(30px, 7vw, 46px);
+    margin:14px 0 6px;
+    letter-spacing:0.04em;
+  }
+  .hero .sub{
+    position:relative;
+    font-size:15px;
+    color:#D8E3D3;
+  }
+  .hero .date-badge{
+    position:relative;
+    display:inline-flex;
+    align-items:baseline;
+    gap:8px;
+    margin-top:22px;
+    padding:10px 22px;
+    background:var(--ember);
+    color:var(--forest-deep);
+    border-radius:100px;
+    font-family:'Shippori Mincho', serif;
+    font-weight:700;
+    box-shadow:0 4px 0 var(--ember-deep);
+  }
+  .hero .date-badge .day{font-size:22px;}
+  .hero .date-badge .yr{font-size:12px; opacity:0.75;}
+  .hero .smoke svg{position:absolute; opacity:0.5;}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{
+    padding:34px 28px;
+    border-bottom:1px dashed var(--line);
+    position:relative;
+  }
+  section:last-of-type{border-bottom:none;}
+  .sec-head{
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:18px;
+  }
+  .sec-head .icon{
+    width:34px; height:34px; flex:0 0 auto;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--forest); color:var(--white);
+    border-radius:8px;
+    transform:rotate(-3deg);
+  }
+  .sec-head .icon svg{width:19px; height:19px;}
+  .sec-head h2{
+    font-family:'Shippori Mincho', serif;
+    font-size:20px;
+    font-weight:700;
+    margin:0;
+    color:var(--forest-deep);
+  }
+  .sec-head .tag{
+    margin-left:auto;
+    font-family:'DotGothic16', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    letter-spacing:0.05em;
+  }
+
+  /* ---------- INFO CARDS ---------- */
+  .info-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:14px;
+  }
+  .info-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 16px;
+  }
+  .info-card .label{
+    font-family:'DotGothic16', monospace;
+    font-size:11px;
+    color:var(--ember-deep);
+    letter-spacing:0.05em;
+    margin-bottom:6px;
+  }
+  .info-card .value{font-size:15px; font-weight:500;}
+  .info-card a{color:var(--forest-deep); text-decoration-color:var(--sky);}
+  .info-card.full{grid-column:1 / -1;}
+  /* ---------- TIMELINE ---------- */
+  .timeline{position:relative; margin-left:8px; padding-left:26px;}
+  .timeline::before{
+    content:"";
+    position:absolute; left:9px; top:6px; bottom:6px; width:2px;
+    background-repeat:repeat-y;
+    background-image:linear-gradient(var(--line) 60%, transparent 0%);
+    background-size:2px 8px;
+  }
+  .t-item{position:relative; padding-bottom:26px;}
+  .t-item:last-child{padding-bottom:4px;}
+  .t-item::before{
+    content:"";
+    position:absolute; left:-26px; top:2px;
+    width:16px; height:16px; border-radius:50%;
+    background:var(--ember);
+    border:3px solid var(--paper);
+    box-shadow:0 0 0 2px var(--ember);
+  }
+  .t-time{
+    font-family:'Shippori Mincho', serif;
+    font-weight:700;
+    color:var(--forest-deep);
+    font-size:17px;
+  }
+  .t-title{font-weight:700; margin:2px 0 4px;}
+  .t-desc{font-size:14px; color:var(--ink-soft);}
+
+  /* ---------- MEMBERS ---------- */
+  .members{display:flex; flex-wrap:wrap; gap:10px;}
+  .chip{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:8px 14px;
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:100px;
+    font-size:14px;
+  }
+  .chip .dot{width:8px; height:8px; border-radius:50%; background:var(--forest);}
+  .chip.couple .dot{background:var(--ember);}
+
+  /* ---------- CHECKLIST ---------- */
+  .checklist{
+    display:grid; grid-template-columns:1fr 1fr; gap:10px 16px;
+  }
+  .check-item{
+    display:flex; align-items:flex-start; gap:8px;
+    font-size:14px;
+  }
+  .check-item .box{
+    flex:0 0 auto; width:16px; height:16px; margin-top:2px;
+    border:2px solid var(--forest); border-radius:4px;
+  }
+
+  /* ---------- OPEN ITEMS ---------- */
+  .open-box{
+    background:repeating-linear-gradient(135deg, #FBF3E4, #FBF3E4 10px, #F7ECD6 10px, #F7ECD6 20px);
+    border:2px dashed var(--ember);
+    border-radius:12px;
+    padding:18px 18px 14px;
+  }
+  .open-box .stamp{
+    display:inline-block;
+    font-family:'DotGothic16', monospace;
+    font-size:11px;
+    color:#fff;
+    background:var(--ember-deep);
+    padding:3px 10px;
+    border-radius:4px;
+    transform:rotate(-3deg);
+    margin-bottom:10px;
+  }
+  .open-list{margin:0; padding-left:0; list-style:none;}
+  .open-list li{
+    position:relative; padding-left:22px; margin-bottom:10px; font-size:14px;
+  }
+  .open-list li::before{
+    content:"?";
+    position:absolute; left:0; top:-1px;
+    width:16px; height:16px; border-radius:50%;
+    background:var(--forest-deep); color:#fff;
+    font-size:11px; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .open-list b{color:var(--forest-deep);}
+
+  footer{
+    text-align:center;
+    padding:26px 28px 10px;
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  footer a{color:var(--forest-deep);}
+
+  @media (max-width:480px){
+    .info-grid, .checklist{grid-template-columns:1fr;}
+    section{padding:28px 20px;}
+    .hero{padding:44px 20px 36px;}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="hero">
+    <div class="hero-eyebrow">SUMMER BBQ DAY TRIP</div>
+    <h1>油山 森のBBQ<br>しおり</h1>
+    <div class="date-badge">
+      <span class="day">7月18日（土）</span>
+      <span class="yr">2026</span>
+    </div>
+  </div>
+
+  <!-- 場所・予約 -->
+  <section>
+    <div class="sec-head">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      </div>
+      <h2>場所・予約</h2>
+      <span class="tag">PLACE</span>
+    </div>
+    <div class="info-grid">
+      <div class="info-card full">
+        <div class="label">会場</div>
+        <div class="value">ABURAYAMA FUKUOKA（油山）<br>
+        <a href="https://www.aburayama-fukuoka.com/eat/" target="_blank">公式サイトはこちら ↗</a></div>
+      </div>
+      <div class="info-card">
+        <div class="label">BBQ利用時間</div>
+        <div class="value">10:00〜13:00</div>
+      </div>
+      <div class="info-card">
+        <div class="label">予約担当</div>
+        <div class="value">さとし が予約済み</div>
+      </div>
+      <div class="info-card">
+        <div class="label">食材</div>
+        <div class="value">サニーで買い出し（お肉はいちだいが持参）</div>
+      </div>
+      <div class="info-card">
+        <div class="label">機材（グリル・炭など）</div>
+        <div class="value">施設でレンタル</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 参加者 -->
+  <section>
+    <div class="sec-head">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M2 20c0-3.3 3-6 7-6s7 2.7 7 6"/><circle cx="17" cy="8" r="2.4"/><path d="M15.5 14.2c2.6.4 4.5 2.5 4.5 5.8"/></svg>
+      </div>
+      <h2>参加メンバー</h2>
+      <span class="tag">MEMBERS · 5</span>
+    </div>
+    <div class="members">
+      <span class="chip couple"><span class="dot"></span>さとし</span>
+      <span class="chip couple"><span class="dot"></span>かほちゃん</span>
+      <span class="chip"><span class="dot"></span>めいちゃん</span>
+      <span class="chip"><span class="dot"></span>あみちゃん</span>
+      <span class="chip"><span class="dot"></span>いちだい</span>
+    </div>
+  </section>
+
+  <!-- 集合 -->
+  <section>
+    <div class="sec-head">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13l2-5a2 2 0 012-1h10a2 2 0 012 1l2 5"/><rect x="2" y="13" width="20" height="6" rx="1.5"/><circle cx="7" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>
+      </div>
+      <h2>集合場所</h2>
+      <span class="tag">MEETING POINT</span>
+    </div>
+    <div class="info-grid">
+      <div class="info-card full">
+        <div class="label">集合時間</div>
+        <div class="value">9:00（サニーのオープンに合わせて）</div>
+      </div>
+      <div class="info-card full">
+        <div class="label">集合場所</div>
+        <div class="value">サニー 桧原店<br>
+        〒811-1355 福岡県福岡市南区桧原7丁目59−1</div>
+      </div>
+      <div class="info-card full">
+        <div class="label">車の割り振り</div>
+        <div class="value">山下夫妻の車で1台<br>めいちゃん・あみちゃん・いちだいの車は別途相談</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- タイムライン -->
+  <section>
+    <div class="sec-head">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      </div>
+      <h2>当日の流れ</h2>
+      <span class="tag">SCHEDULE</span>
+    </div>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-time">9:00</div>
+        <div class="t-title">サニー集合・買い出し</div>
+        <div class="t-desc">BBQの食材や飲み物・おやつなどを買い出し（お肉はいちだいが持参）</div>
+      </div>
+      <div class="t-item">
+        <div class="t-time">10:00 - 13:00（14:00まで延長の可能性あり）</div>
+        <div class="t-title">BBQを思いっきり楽しむ</div>
+        <div class="t-desc">現地に移動して、サニーで買った食材とレンタル機材でスタート</div>
+      </div>
+      <div class="t-item">
+        <div class="t-time">14:00〜</div>
+        <div class="t-title">施設内・周辺をゆっくり散策</div>
+        <div class="t-desc">施設内のショップやカフェ、近くの滝などを見てワイワイ</div>
+      </div>
+      <div class="t-item">
+        <div class="t-time">夕方〜</div>
+        <div class="t-title">温泉でひとっぷろ</div>
+        <div class="t-desc">行き先は当日みんなで相談して決定</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 持ち物 -->
+  <section>
+    <div class="sec-head">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16l-1.5 12a2 2 0 01-2 1.8H7.5a2 2 0 01-2-1.8L4 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+      </div>
+      <h2>持ち物（各自）</h2>
+      <span class="tag">CHECKLIST</span>
+    </div>
+    <div class="checklist">
+      <div class="check-item"><div class="box"></div>日焼け止め・帽子</div>
+      <div class="check-item"><div class="box"></div>虫よけスプレー</div>
+      <div class="check-item"><div class="box"></div>タオル（温泉用にもう1枚あると安心）</div>
+      <div class="check-item"><div class="box"></div>着替え（汗・煙対策＋温泉後用）</div>
+      <div class="check-item"><div class="box"></div>歩きやすい靴（駐車場から会場まで少し歩きます）</div>
+      <div class="check-item"><div class="box"></div>レジャーシート・クッション</div>
+      <div class="check-item"><div class="box"></div>現金（会費・当日精算用）</div>
+      <div class="check-item"><div class="box"></div>各自飲みたい飲み物・おやつ</div>
+      <div class="check-item"><div class="box"></div>化粧水・乳液など（温泉用スキンケア）</div>
+      <div class="check-item"><div class="box"></div>温泉の入浴料（現金）</div>
+    </div>
+  </section>
+
+  <!-- 要相談 -->
+  <section>
+    <div class="sec-head">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.1 9a3 3 0 115.8 1c0 2-3 2-3 4"/><circle cx="12" cy="17.5" r="0.6" fill="currentColor"/><circle cx="12" cy="12" r="9"/></svg>
+      </div>
+      <h2>まだ決まっていないこと</h2>
+      <span class="tag">TBD</span>
+    </div>
+    <div class="open-box">
+      <span class="stamp">要相談</span>
+      <ul class="open-list">
+        <li><b>雨天時の対応</b> — 決行するか延期するか未定（施設には屋根付きエリアもあり）</li>
+        <li><b>会費・集金方法</b> — 幹事立て替え／事前送金など未定</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    幹事：さとし・かほちゃん ｜ 施設お問い合わせ：092-235-3143<br>
+    最新情報は <a href="https://www.aburayama-fukuoka.com/eat/" target="_blank">ABURAYAMA FUKUOKA 公式サイト</a> をご確認ください
+  </footer>
+
+</div>
+</body>
+</html>
